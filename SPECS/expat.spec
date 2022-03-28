@@ -1,7 +1,7 @@
 Summary: An XML parser library
 Name: expat
 Version: 2.1.0
-Release: 12%{?dist}
+Release: 14%{?dist}
 Group: System Environment/Libraries
 Source: http://downloads.sourceforge.net/expat/expat-%{version}.tar.gz
 Patch0: expat-2.1.0-xmlwfargs.patch
@@ -9,6 +9,14 @@ Patch1: expat-2.1.0-CVE-2016-0718.patch
 Patch2: expat-2.1.0-CVE-2015-2716.patch
 Patch3: expat-2.1.0-CVE-2018-20843.patch
 Patch4: expat-2.1.0-CVE-2019-15903.patch
+Patch5:	expat-2.1.0-Detect-and-prevent-integer-overflow-in-XML_GetBuffer.patch
+Patch6:	expat-2.1.0-Detect-and-prevent-troublesome-left-shifts.patch
+Patch7:	expat-2.1.0-Prevent-integer-overflow-on-m_groupSize-in-function.patch
+Patch8:	expat-2.1.0-Prevent-more-integer-overflows.patch
+Patch9: expat-2.1.0-Protect-against-malicious-namespace-declarations.patch
+Patch10: expat-2.1.0-Add-missing-validation-of-encoding.patch
+Patch11: expat-2.1.0-Prevent-integer-overflow-in-storeRawNames.patch
+
 URL: http://www.libexpat.org/
 License: MIT
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
@@ -47,6 +55,13 @@ Install it if you need to link statically with expat.
 %patch2 -p1 -b .cve2716
 %patch3 -p1 -b .cve20843
 %patch4 -p1 -b .cve15903
+%patch5 -p1 -b .CVE-2022-23852
+%patch6 -p1 -b .CVE-2021-45960
+%patch7 -p1 -b .CVE-2021-46143
+%patch8 -p1 -b .CVE-2022-22822-CVE-2022-22827
+%patch9 -p1 -b .CVE-2022-25236
+%patch10 -p1 -b .CVE-2022-25235
+%patch11 -p1 -b .CVE-2022-25315
 
 %build
 rm -rf autom4te*.cache
@@ -93,6 +108,36 @@ rm -rf ${RPM_BUILD_ROOT}
 %{_libdir}/lib*.a
 
 %changelog
+* Mon Mar 21 2022 Tomas Korbar <tkorbar@redhat.com> - 2.1.0-14
+- Fix multiple CVEs
+- CVE-2022-25236 expat: namespace-separator characters in "xmlns[:prefix]" attribute values can lead to arbitrary code execution
+- CVE-2022-25235 expat: malformed 2- and 3-byte UTF-8 sequences can lead to arbitrary code execution
+- CVE-2022-25315 expat: integer overflow in storeRawNames()
+- Resolves: CVE-2022-25236
+- Resolves: CVE-2022-25235
+- Resolves: CVE-2022-25315
+
+* Mon Feb 21 2022 Tomas Korbar <tkorbar@redhat.com> - 2.1.0-13
+- Fix multiple CVEs
+- CVE-2022-23852 expat: integer overflow in function XML_GetBuffer
+- CVE-2021-45960 expat: Large number of prefixed XML attributes on a single tag can crash libexpat
+- CVE-2021-46143 expat: Integer overflow in doProlog in xmlparse.c
+- CVE-2022-22827 Integer overflow in storeAtts in xmlparse.c
+- CVE-2022-22826 Integer overflow in nextScaffoldPart in xmlparse.c
+- CVE-2022-22825 Integer overflow in lookup in xmlparse.c
+- CVE-2022-22824 Integer overflow in defineAttribute in xmlparse.c
+- CVE-2022-22823 Integer overflow in build_model in xmlparse.c
+- CVE-2022-22822 Integer overflow in addBinding in xmlparse.c
+- Resolves: CVE-2022-23852
+- Resolves: CVE-2021-45960
+- Resolves: CVE-2021-46143
+- Resolves: CVE-2022-22827
+- Resolves: CVE-2022-22826
+- Resolves: CVE-2022-22825
+- Resolves: CVE-2022-22824
+- Resolves: CVE-2022-22823
+- Resolves: CVE-2022-22822 
+
 * Thu Apr  2 2020 Joe Orton <jorton@redhat.com> - 2.1.0-12
 - add security fixes for CVE-2018-20843, CVE-2019-15903
 
