@@ -1,7 +1,7 @@
 Summary: An XML parser library
 Name: expat
 Version: 2.1.0
-Release: 14%{?dist}
+Release: 15%{?dist}
 Group: System Environment/Libraries
 Source: http://downloads.sourceforge.net/expat/expat-%{version}.tar.gz
 Patch0: expat-2.1.0-xmlwfargs.patch
@@ -16,6 +16,7 @@ Patch8:	expat-2.1.0-Prevent-more-integer-overflows.patch
 Patch9: expat-2.1.0-Protect-against-malicious-namespace-declarations.patch
 Patch10: expat-2.1.0-Add-missing-validation-of-encoding.patch
 Patch11: expat-2.1.0-Prevent-integer-overflow-in-storeRawNames.patch
+Patch12: expat-2.1.0-Ensure-raw-tagnames-are-safe-exiting-internalEntityParser.patch
 
 URL: http://www.libexpat.org/
 License: MIT
@@ -62,6 +63,7 @@ Install it if you need to link statically with expat.
 %patch9 -p1 -b .CVE-2022-25236
 %patch10 -p1 -b .CVE-2022-25235
 %patch11 -p1 -b .CVE-2022-25315
+%patch12 -p1 -b .CVE-2022-40674
 
 %build
 rm -rf autom4te*.cache
@@ -108,6 +110,10 @@ rm -rf ${RPM_BUILD_ROOT}
 %{_libdir}/lib*.a
 
 %changelog
+* Mon Oct 03 2022 Tomas Korbar <tkorbar@redhat.com> - 2.1.0-15
+- Ensure raw tagnames are safe exiting internalEntityParser
+- Resolves: CVE-2022-40674
+
 * Mon Mar 21 2022 Tomas Korbar <tkorbar@redhat.com> - 2.1.0-14
 - Fix multiple CVEs
 - CVE-2022-25236 expat: namespace-separator characters in "xmlns[:prefix]" attribute values can lead to arbitrary code execution
