@@ -3,7 +3,7 @@
 Summary: An XML parser library
 Name: expat
 Version: %(echo %{unversion} | sed 's/_/./g')
-Release: 12%{?dist}.2
+Release: 12%{?dist}.3
 Source: https://github.com/libexpat/libexpat/archive/R_%{unversion}.tar.gz#/expat-%{version}.tar.gz
 URL: https://libexpat.github.io/
 License: MIT
@@ -19,6 +19,7 @@ Patch6: expat-2.2.10-Add-missing-validation-of-encoding.patch
 Patch7: expat-2.2.10-Prevent-integer-overflow-in-storeRawNames.patch
 Patch8: expat-2.2.10-Prevent-integer-overflow-in-copyString.patch
 Patch9: expat-2.2.10-Prevent-stack-exhaustion-in-build_model.patch
+Patch10: expat-2.2.10-Ensure-raw-tagnames-are-safe-exiting-internalEntityParser.patch
 
 %description
 This is expat, the C library for parsing XML, written by James Clark. Expat
@@ -56,6 +57,7 @@ Install it if you need to link statically with expat.
 %patch7 -p1 -b .CVE-2022-25315
 %patch8 -p1 -b .CVE-2022-25314
 %patch9 -p1 -b .CVE-2022-25313
+%patch10 -p1 -b .CVE-2022-40674
 
 sed -i 's/install-data-hook/do-nothing-please/' lib/Makefile.am
 ./buildconf.sh
@@ -93,6 +95,10 @@ make check
 %{_libdir}/lib*.a
 
 %changelog
+* Thu Sep 29 2022 Tomas Korbar <tkorbar@redhat.com> -  2.2.10-12.3
+- Ensure raw tagnames are safe exiting internalEntityParser
+- Resolves: CVE-2022-40674
+
 * Tue May 03 2022 Tomas Korbar <tkorbar@redhat.com> -  2.2.10-12.2
 - Improve fix for CVE-2022-25313
 - Related: CVE-2022-25313
