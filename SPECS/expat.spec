@@ -1,16 +1,14 @@
-%global unversion 2_4_9
+%global unversion 2_5_0
 
 Summary: An XML parser library
 Name: expat
 Version: %(echo %{unversion} | sed 's/_/./g')
-Release: 1%{?dist}.1
+Release: 1%{?dist}
 Source: https://github.com/libexpat/libexpat/archive/R_%{unversion}.tar.gz#/expat-%{version}.tar.gz
 URL: https://libexpat.github.io/
 License: MIT
 BuildRequires: autoconf, libtool, xmlto, gcc-c++
 BuildRequires: make
-
-Patch0: expat-2.4.9-CVE-2022-43680.patch
 
 %description
 This is expat, the C library for parsing XML, written by James Clark. Expat
@@ -41,8 +39,6 @@ Install it if you need to link statically with expat.
 
 sed -i 's/install-data-hook/do-nothing-please/' lib/Makefile.am
 ./buildconf.sh
-
-%patch0 -p1 -b.CVE-2022-43680
 
 %build
 export CFLAGS="$RPM_OPT_FLAGS -fPIC"
@@ -78,8 +74,8 @@ make check
 %{_libdir}/lib*.a
 
 %changelog
-* Fri Nov 11 2022 Tomas Korbar <tkorbar@redhat.com> - 2.4.9-1.1
-- CVE-2022-43680 expat: use-after free caused by overeager destruction of a shared DTD in XML_ExternalEntityParserCreate
+* Thu Nov 10 2022 Tomas Korbar <tkorbar@redhat.com> - 2.5.0-1
+- Rebase to version 2.5.0
 - Resolves: CVE-2022-43680
 
 * Thu Sep 29 2022 Tomas Korbar <tkorbar@redhat.com> - 2.4.9-1
